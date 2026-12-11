@@ -34,7 +34,10 @@ def unique_object(pairs):
 
 
 def parse_json(text):
-    return json.loads(text, object_pairs_hook=unique_object)
+    try:
+        return json.loads(text, object_pairs_hook=unique_object)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Invalid JSON: {error.msg}") from error
 
 
 def https_origin(value):
@@ -128,7 +131,10 @@ def restore_snapshot(file, digest, directory):
         # Fresh checkout: use the frozen view, including absence of the optional cache.
         (directory / AREA_CACHE).unlink(missing_ok=True)
         for member in members:
-            with archive.extractfile(member) as source, (directory / member.name).open("wb") as target:
+            source = archive.extractfile(member)
+            if source is None:
+                raise ValueError(f"Unreadable snapshot member: {member.name}")
+            with source, (directory / member.name).open("wb") as target:
                 shutil.copyfileobj(source, target)
 
 
@@ -194,7 +200,7 @@ def inspect_pages_tar(file, locale=None, origin=None):
                 parent = parent.rpartition("/")[0]
         files = {name for name, member in entries.items() if member.isreg() and member.size}
         charts = sorted(name for name in files if re.fullmatch(r"charts/[0-9]+(?:\.html|/index\.html)", name))
-        if not PAGES_FILES <= files or not files & {"charts.html", "charts/index.html"} or not charts:
+        if not PAGES_FILES.issubset(files) or not files & {"charts.html", "charts/index.html"} or not charts:
             raise ValueError("Pages tar needs root index, 404, robots, sitemap, charts and a chart detail page")
         if locale is not None:
             lang = {"zh": "zh-CN", "zht": "zh-Hant"}.get(locale, locale)
