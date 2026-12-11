@@ -8,7 +8,7 @@ INOTE / AstroDX 主站的 **繁體中文** 站点发布仓库。语言代码为 
 - 单语静态站点将通过 GitHub Actions artifact 发布到本仓库的 GitHub Pages。Git 历史只保留说明和发布配置，不提交生成的静态文件。
 - 问题反馈或翻译改进请到 [主仓库 Issues](https://github.com/AdingApkgg/adx-dl/issues)。
 
-当前可用入口仍是 [adxdls.saop.cc](https://adxdls.saop.cc/)。繁中试发域名 `adxdls-zht.saop.cc` 已配置，独立站还在验证发布。
+繁中独立站：[adxdls-zht.saop.cc](https://adxdls-zht.saop.cc/)。简中入口：[adxdls.saop.cc](https://adxdls.saop.cc/)。
 
 ## 发布
 
