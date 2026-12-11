@@ -9,3 +9,9 @@ INOTE / AstroDX 主站的 **繁體中文** 站点发布仓库。语言代码为 
 - 问题反馈或翻译改进请到 [主仓库 Issues](https://github.com/AdingApkgg/adx-dl/issues)。
 
 当前公开入口仍是 [adxdls.saop.cc](https://adxdls.saop.cc/)。本站的独立部署及域名接入尚未完成。
+
+## 发布
+
+- 域名决定页面语言。本站直接使用 `/`、`/guide` 和 `/charts/...`，不加语言路径前缀。
+- 源仓从同一份目录快照生成九个独立产物。本仓的 **Verify or deploy inote Pages** 只读取本站产物，默认只验包；目标域名和 Pages 就绪后才显式部署。
+- 在线上生效前，不把 `github.io` 的仓库子路径当作本站地址。配置与回滚见[发布手册](https://github.com/AdingApkgg/adx-dl/blob/main/scripts/ci/inote-pages/README.md)（随源仓分站构建流程落地）。
